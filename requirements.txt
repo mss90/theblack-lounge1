@@ -1,0 +1,16 @@
+# Content pipeline for The Black Barber Lounge & Spa.
+#
+#   scrape.py                → gallery-dl
+#   consolidate.py           → stdlib only
+#   curate.py                → Pillow + NumPy
+#   optimize_images.py       → Pillow
+#   generate_placeholders.py → Pillow + NumPy
+#   extract_frames.py        → OpenCV (headless) + NumPy
+#
+# Install:
+#   pip install -r requirements.txt
+
+gallery-dl>=1.27
+Pillow>=10.3
+numpy>=1.26
+opencv-python-headless>=4.10

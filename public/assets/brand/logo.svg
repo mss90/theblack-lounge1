@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="The Black Barber Lounge & Spa — by Mohamad Taki">
+  <!-- Faithful recreation of the supplied official logo. -->
+  <rect width="1080" height="1080" fill="#0A0A0A"/>
+
+  <!-- Wordmark group, vertically centered -->
+  <g transform="translate(0, 420)">
+    <!-- "THE" inside red rectangle -->
+    <g transform="translate(70, 0)">
+      <rect x="0" y="0" width="160" height="118" fill="#E5202A"/>
+      <text x="80" y="86" text-anchor="middle"
+            fill="#FFFFFF"
+            font-family="'Arial Black', Impact, Helvetica, sans-serif"
+            font-size="68" font-weight="900" letter-spacing="-1">THE</text>
+    </g>
+
+    <!-- "BLACK" big wordmark — bold, slightly condensed, angular feel -->
+    <text x="255" y="106" fill="#FFFFFF"
+          font-family="'Anton', 'Oswald', 'Arial Black', Impact, sans-serif"
+          font-size="190" font-weight="800" letter-spacing="-4">BLACK</text>
+
+    <!-- Subtitle -->
+    <text x="320" y="178" fill="#FFFFFF"
+          font-family="'Inter', system-ui, sans-serif"
+          font-size="46" font-weight="400" letter-spacing="0">Barber Lounge &amp; Spa</text>
+
+    <!-- "— By Mohamad Taki —" credit line -->
+    <g transform="translate(540, 230)">
+      <line x1="-150" y1="0" x2="-105" y2="0" stroke="#FFFFFF" stroke-width="2.5"/>
+      <text x="0" y="9" text-anchor="middle"
+            fill="#FFFFFF"
+            font-family="'Inter', system-ui, sans-serif"
+            font-size="28" font-weight="400" letter-spacing="1.5">By Mohamad Taki</text>
+      <line x1="105" y1="0" x2="150" y2="0" stroke="#FFFFFF" stroke-width="2.5"/>
+    </g>
+  </g>
+</svg>

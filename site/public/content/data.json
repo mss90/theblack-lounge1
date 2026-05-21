@@ -1,0 +1,42 @@
+{
+  "brand": {
+    "name": "The Black Barber Lounge & Spa",
+    "short": "The Black",
+    "tagline": "Barbershop is not a hobby. It's a lifestyle.",
+    "founder": "Mohamad Taki",
+    "description": "A craft-driven barber lounge and spa in the heart of Beirut. Precision cuts, hot-towel shaves, and a room built for the modern gentleman.",
+    "city": "Beirut",
+    "country": "Lebanon",
+    "address": "Tallet El Khayat, Road 7 Street, Bachir Kassar, Beirut, Lebanon",
+    "phone": "+961 1 000 000",
+    "email": "hello@theblackbarberlounge.com",
+    "instagram": {
+      "handle": "theblackbarberlounge",
+      "url": "https://instagram.com/theblackbarberlounge",
+      "followers": "13.2K"
+    },
+    "hours": [
+      {
+        "day": "Mon — Thu",
+        "time": "10:00 — 21:00"
+      },
+      {
+        "day": "Friday",
+        "time": "10:00 — 22:00"
+      },
+      {
+        "day": "Saturday",
+        "time": "09:00 — 22:00"
+      },
+      {
+        "day": "Sunday",
+        "time": "By appointment"
+      }
+    ]
+  },
+  "posts": [],
+  "stats": {
+    "total_posts": 0,
+    "generated_at": "2026-05-21T18:37:41.518636+00:00"
+  }
+}
