@@ -6,7 +6,7 @@
   <g transform="translate(0, 420)">
     <!-- "THE" inside red rectangle -->
     <g transform="translate(70, 0)">
-      <rect x="0" y="0" width="160" height="118" fill="#E5202A"/>
+      <rect x="0" y="0" width="160" height="118" fill="#D7263D"/>
       <text x="80" y="86" text-anchor="middle"
             fill="#FFFFFF"
             font-family="'Arial Black', Impact, Helvetica, sans-serif"

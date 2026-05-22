@@ -22,9 +22,8 @@ export type Barber = {
   name: string;
   role: string;
   instagram: string;
-  /** Two image paths — second is shown on hover. Drop in JPGs at these paths. */
-  portrait: string;
-  action: string;
+  /** One-line philosophy revealed on hover in the typographic team plate. */
+  philosophy?: string;
 };
 
 export type Testimonial = {
@@ -39,7 +38,6 @@ export type ExperienceChapter = {
   numeral: string;
   title: string;
   caption: string;
-  image: string;
 };
 
 export const brand = {
@@ -78,8 +76,6 @@ export const brand = {
 export const navLinks = [
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Stills", href: "#stills" },
   { label: "Experience", href: "#experience" },
   { label: "Team", href: "#team" },
   { label: "Visit", href: "#visit" },
@@ -191,28 +187,24 @@ export const experienceChapters: ExperienceChapter[] = [
     title: "Arrival",
     caption:
       "Step out of Beirut, into the lounge. A drink, low light, and your seat already prepared.",
-    image: "/assets/images/experience-1.jpg",
   },
   {
     numeral: "02",
     title: "The Chair",
     caption:
       "A consultation, not a transaction. We listen first. Then we cut.",
-    image: "/assets/images/experience-2.jpg",
   },
   {
     numeral: "03",
     title: "The Craft",
     caption:
       "Blades, scissors, and a steady hand. Old-school precision, modern shapes.",
-    image: "/assets/images/experience-3.jpg",
   },
   {
     numeral: "04",
     title: "The Finish",
     caption:
       "Hot towel. Brush of talc. A look in the mirror. You walk out a degree sharper than you walked in.",
-    image: "/assets/images/experience-4.jpg",
   },
 ];
 
@@ -221,29 +213,25 @@ export const team: Barber[] = [
     name: "Mohamad Taki",
     role: "Master Barber · Founder",
     instagram: "@mohamadtaki",
-    portrait: "/assets/images/team-1.jpg",
-    action: "/assets/images/team-1-action.jpg",
+    philosophy: "A cut is a decision. Make it twice.",
   },
   {
     name: "Elie Saab",
     role: "Senior Barber · Beard Specialist",
     instagram: "@elie.bbl",
-    portrait: "/assets/images/team-2.jpg",
-    action: "/assets/images/team-2-action.jpg",
+    philosophy: "The beard tells the truth before the man does.",
   },
   {
     name: "Rami Khoury",
     role: "Barber · Color Specialist",
     instagram: "@rami.bbl",
-    portrait: "/assets/images/team-3.jpg",
-    action: "/assets/images/team-3-action.jpg",
+    philosophy: "Grey is a tone, not a problem.",
   },
   {
     name: "Jad Mansour",
     role: "Barber · Hot Shave Ritualist",
     instagram: "@jad.bbl",
-    portrait: "/assets/images/team-4.jpg",
-    action: "/assets/images/team-4-action.jpg",
+    philosophy: "Five towels. One steady hand.",
   },
 ];
 
@@ -285,16 +273,19 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export const galleryImages: string[] = Array.from({ length: 12 }, (_, i) => `/assets/images/gallery-${i + 1}.jpg`);
-
-export const marqueeImages: string[] = Array.from({ length: 8 }, (_, i) => `/assets/images/marquee-${i + 1}.jpg`);
-
-export const instagramImages: string[] = Array.from({ length: 9 }, (_, i) => `/assets/images/ig-${i + 1}.jpg`);
+// Gallery, Stills, Instagram-grid, and marquee photo arrays were
+// removed when the Gallery section was retired. Team and Instagram
+// now run on typography only.
+//
+// If a future section needs photographic content, add a new array
+// here keyed to its component.
 
 export const meta = {
   title: "The Black Barber Lounge & Spa | Beirut",
   description:
-    "A premium barber lounge and spa in Tallet El Khayat, Beirut — by Mohamad Taki. Barbershop is not a hobby. It's a lifestyle.",
-  ogImage: "/assets/images/hero.jpg",
+    "A members-grade barber lounge and spa in Tallet El Khayat, Beirut — by Mohamad Taki. Barbershop is not a hobby. It's a lifestyle.",
+  // Self-hosted OG image will live at /og.jpg once generated. Until then
+  // social previews fall back to the page metadata + favicon.
+  ogImage: "/og.jpg",
   siteUrl: "https://theblackbarberlounge.com",
 };

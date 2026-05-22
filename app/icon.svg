@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="8" fill="#0A0A0A"/>
   <!-- THE red box -->
-  <rect x="9" y="22" width="20" height="16" fill="#E5202A"/>
+  <rect x="9" y="22" width="20" height="16" fill="#D7263D"/>
   <text x="19" y="34" text-anchor="middle"
         fill="#FFFFFF"
         font-family="'Arial Black', Impact, sans-serif"

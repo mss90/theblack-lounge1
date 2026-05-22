@@ -2,13 +2,18 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Plus, ArrowUpRight } from "lucide-react";
 import { services } from "@/lib/content";
 import { EASE, viewportOnce } from "@/lib/motion";
 import { cx } from "@/lib/utils";
 
 export function Services() {
   const [active, setActive] = useState<number | null>(null);
+
+  // Lounge Package is featured separately at the bottom — the rest run
+  // in the grid in their authored order.
+  const featured = services.find((s) => s.name === "The Lounge Package");
+  const ritualGrid = services.filter((s) => s.name !== "The Lounge Package");
 
   return (
     <section id="services" className="section relative bg-brand-black">
@@ -43,12 +48,12 @@ export function Services() {
             className="max-w-sm text-base leading-relaxed text-brand-off/65"
           >
             Every appointment opens with a consultation. Every cut closes with a
-            hot towel. Prices in USD and LBP — book online or by phone.
+            hot towel. Prices in USD and LBP. Reserve online or by phone.
           </motion.p>
         </div>
 
         <div className="grid grid-cols-1 gap-px bg-white/[0.06] sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, i) => (
+          {ritualGrid.map((service, i) => (
             <ServiceCard
               key={service.name}
               service={service}
@@ -58,8 +63,76 @@ export function Services() {
             />
           ))}
         </div>
+
+        {featured && <FeaturedPackage service={featured} />}
       </div>
     </section>
+  );
+}
+
+function FeaturedPackage({ service }: { service: (typeof services)[number] }) {
+  return (
+    <motion.a
+      href="#visit"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={viewportOnce}
+      transition={{ duration: 0.9, ease: EASE }}
+      data-cursor="hover"
+      className="group relative mt-px block overflow-hidden border-t border-white/[0.06] bg-brand-black transition-colors duration-500 ease-brand hover:bg-brand-ink"
+    >
+      {/* Top hairline + chapter mark */}
+      <div className="flex items-center gap-3 px-8 pt-8 md:px-12 md:pt-12">
+        <span className="h-1.5 w-1.5 bg-brand-red" />
+        <span className="text-[10px] uppercase tracking-[0.32em] text-brand-off/55">
+          The Feature
+        </span>
+      </div>
+
+      <div className="grid grid-cols-1 gap-10 px-8 py-10 md:grid-cols-12 md:gap-14 md:px-12 md:py-16">
+        <div className="md:col-span-7">
+          <h3 className="display text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.98] tracking-tightest text-brand-off">
+            {service.name}.
+          </h3>
+          <p className="mt-8 max-w-xl text-[16px] leading-relaxed text-brand-off/75">
+            {service.description}
+          </p>
+
+          <div className="mt-10 inline-flex items-center gap-3 border-b border-brand-red pb-1 text-[11px] uppercase tracking-[0.32em] text-brand-off transition-colors group-hover:text-brand-red">
+            Reserve the package
+            <ArrowUpRight
+              size={14}
+              strokeWidth={1.6}
+              className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </div>
+        </div>
+
+        <div className="md:col-span-5 md:border-l md:border-white/[0.06] md:pl-12">
+          <dl className="space-y-8">
+            <div>
+              <dt className="text-[10px] uppercase tracking-[0.32em] text-brand-off/45">
+                Investment
+              </dt>
+              <dd className="mt-2 display text-5xl tracking-tightest text-brand-off">
+                {service.priceUSD}
+              </dd>
+              <dd className="mt-1 text-[10px] uppercase tracking-[0.32em] text-brand-off/55">
+                {service.priceLBP}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[10px] uppercase tracking-[0.32em] text-brand-off/45">
+                Duration
+              </dt>
+              <dd className="mt-2 display text-3xl tracking-tight text-brand-off">
+                {service.duration}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </motion.a>
   );
 }
 

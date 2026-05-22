@@ -24,22 +24,21 @@ export function Hero() {
     <section
       ref={ref}
       id="top"
-      className="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-brand-black"
+      className="relative h-[100svh] min-h-[680px] w-full overflow-hidden bg-brand-black"
     >
       {/* Ken-Burns image layer */}
       <motion.div style={{ y: yImage }} className="absolute inset-0">
         <div className="absolute inset-0 animate-ken-burns">
           <SafeImage
             src="/assets/images/hero.jpg"
-            alt="Inside The Black Barber Lounge in Beirut — moody dark interior"
+            alt="Inside The Black Barber Lounge — warm amber pendant lamps over black leather chairs"
             fill
             priority
             sizes="100vw"
-            wrapperClassName="absolute inset-0"
             cinematic
           />
         </div>
-        {/* Gradient veils */}
+        {/* Gradient veils — push the image into the dark editorial palette */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-transparent to-black/40" />
       </motion.div>
@@ -47,36 +46,36 @@ export function Hero() {
       {/* Headline + CTAs */}
       <motion.div
         style={{ y: yContent, opacity: opacityContent }}
-        className="relative z-10 flex h-full flex-col justify-end pb-20 md:pb-28"
+        className="relative z-10 flex h-full flex-col justify-end pb-24 md:pb-32"
       >
         <div className="bbl-container">
           <motion.span
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.6, duration: 0.6, ease: EASE }}
+            transition={{ delay: 0.6, duration: 0.7, ease: EASE }}
             className="eyebrow text-brand-off/80"
           >
             {heroCopy.eyebrow}
           </motion.span>
 
-          <h1 className="mt-6 max-w-[18ch] display text-9xl text-brand-off">
+          <h1 className="mt-8 max-w-[18ch] display text-9xl text-brand-off">
             <span aria-label={heroCopy.headlineWords.join(" ")}>
               {heroCopy.headlineWords.map((word, i) => {
                 const isHobby = word.toLowerCase().startsWith("hobby");
+                const isLifestyle = word.toLowerCase().startsWith("lifestyle");
                 return (
                   <span key={`${word}-${i}`} className="reveal-mask mr-4">
                     <motion.span
                       initial={{ y: "110%" }}
                       animate={{ y: 0 }}
                       transition={{
-                        delay: 1.4 + i * 0.08,
-                        duration: 0.95,
-                        ease: EASE,
+                        delay: 0.9 + i * 0.04,
+                        duration: 1.2,
+                        ease: [0.16, 1, 0.3, 1],
                       }}
-                      className={isHobby ? "italic" : ""}
+                      className={isHobby || isLifestyle ? "italic" : ""}
                     >
                       {word}
-                      {i === 4 ? "" : ""}
                     </motion.span>
                   </span>
                 );
@@ -87,8 +86,8 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2.4, duration: 0.8, ease: EASE }}
-            className="mt-8 max-w-md text-balance text-base leading-relaxed text-brand-off/70"
+            transition={{ delay: 1.6, duration: 0.9, ease: EASE }}
+            className="mt-10 max-w-md text-balance text-base leading-relaxed text-brand-off/70"
           >
             {heroCopy.sub}
           </motion.p>
@@ -96,8 +95,8 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 2.7, duration: 0.8, ease: EASE }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            transition={{ delay: 1.9, duration: 0.9, ease: EASE }}
+            className="mt-12 flex flex-wrap items-center gap-4"
           >
             <MagneticButton href={heroCopy.primaryCta.href}>
               {heroCopy.primaryCta.label}
@@ -109,11 +108,11 @@ export function Hero() {
         </div>
       </motion.div>
 
-      {/* Scroll indicator */}
+      {/* Scroll cue */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 3.2, duration: 0.8 }}
+        transition={{ delay: 2.3, duration: 0.8 }}
         className="absolute inset-x-0 bottom-6 z-10 flex flex-col items-center gap-2 text-brand-off/60"
       >
         <span className="text-[10px] uppercase tracking-[0.4em]">Scroll</span>

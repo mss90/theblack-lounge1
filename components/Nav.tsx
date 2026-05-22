@@ -96,16 +96,23 @@ export function Nav() {
             </a>
           </div>
 
-          {/* Mobile call + menu */}
+          {/* Mobile book + menu — booking always one tap away */}
           <div className="flex items-center gap-3 lg:hidden">
             <a
+              href="#visit"
+              className="border border-brand-red bg-brand-red px-3.5 py-1.5 text-[10px] uppercase tracking-[0.24em] text-brand-off transition-colors hover:bg-brand-red-deep"
+            >
+              Book
+            </a>
+            <a
               href={`tel:${brand.phoneTel}`}
-              aria-label="Call"
+              aria-label="Call the lounge"
               className="rounded-full border border-white/10 p-2 text-brand-off/80 hover:border-brand-red hover:text-brand-red"
             >
               <Phone size={16} strokeWidth={1.5} />
             </a>
             <button
+              type="button"
               aria-label="Open menu"
               onClick={() => setOpen(true)}
               className="rounded-full border border-white/10 p-2 text-brand-off/80 hover:border-brand-red hover:text-brand-red"

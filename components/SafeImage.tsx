@@ -45,7 +45,7 @@ export function SafeImage({
     return (
       <div
         className={cx(
-          "relative overflow-hidden bg-brand-ink",
+          "relative h-full w-full overflow-hidden bg-brand-ink",
           wrapperClassName
         )}
         style={wrapperStyle}
@@ -80,10 +80,16 @@ export function SafeImage({
   }
 
   // When `fill`, the wrapper must be position:relative + sized.
+  // We always render the wrapper at h-full / w-full of its parent so the
+  // parent's aspect-ratio or explicit height determines the rendered box.
+  // Callers MUST size the parent — passing positioning utilities (absolute,
+  // inset-*) through `wrapperClassName` is a footgun because Tailwind's
+  // source order makes `relative` win and `inset-0` becomes a no-op,
+  // collapsing the box to 0px height.
   if (fill) {
     return (
       <div
-        className={cx("relative overflow-hidden", wrapperClassName)}
+        className={cx("relative h-full w-full overflow-hidden", wrapperClassName)}
         style={wrapperStyle}
       >
         <Image

@@ -7,11 +7,11 @@
 /* -------------------------------------------------------------------------- */
 
 :root {
-  --brand-red: #e5202a;
-  --brand-red-deep: #b0181f;
+  --brand-red: #d7263d;
+  --brand-red-deep: #a91c30;
   --brand-black: #0a0a0a;
   --brand-ink: #111111;
-  --brand-off: #f5f1ea;
+  --brand-off: #f4efe6;
   --brand-ash: #8a8a8a;
 }
 
@@ -53,6 +53,47 @@ html.lenis body {
 ::selection {
   background: var(--brand-red);
   color: var(--brand-off);
+}
+
+/* Skip-to-content link — visible only when focused via keyboard. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--brand-red);
+  color: var(--brand-off);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--brand-red);
+  transform: translateY(-200%);
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--brand-off);
+  outline-offset: 2px;
+}
+
+/* WCAG 2.2 AA visible focus rings in the brand red — applied via
+   :focus-visible so they only show on keyboard navigation, not click. */
+*:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+/* Buttons / inputs get a slightly tighter ring. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: 2px;
 }
 
 /* Custom cursor — hide native cursor on desktop only when our cursor is present */
@@ -177,7 +218,7 @@ html.lenis body {
 }
 .magnetic-btn.ghost {
   background: transparent;
-  border-color: rgba(245, 241, 234, 0.4);
+  border-color: rgba(244, 239, 230, 0.4);
   color: var(--brand-off);
 }
 .magnetic-btn.ghost:hover {
@@ -194,7 +235,7 @@ html.lenis body {
 
 /* Card hairline */
 .card-hairline {
-  border: 1px solid var(--brand-line, rgba(245, 241, 234, 0.08));
+  border: 1px solid var(--brand-line, rgba(244, 239, 230, 0.08));
   transition: border-color 500ms cubic-bezier(0.22, 1, 0.36, 1),
               transform 500ms cubic-bezier(0.22, 1, 0.36, 1),
               background-color 500ms cubic-bezier(0.22, 1, 0.36, 1);

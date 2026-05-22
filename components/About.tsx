@@ -18,8 +18,8 @@ export function About() {
     <section id="about" className="section relative bg-brand-black">
       <div className="bbl-container">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Image column */}
-          <div ref={ref} className="lg:col-span-5">
+          {/* Image column — `relative` here so useScroll has a positioned target */}
+          <div ref={ref} className="relative lg:col-span-5">
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
@@ -30,10 +30,9 @@ export function About() {
               <motion.div style={{ y }} className="absolute inset-[-8%]">
                 <SafeImage
                   src={aboutCopy.image}
-                  alt="A barber's hands at work — The Black Barber Lounge"
+                  alt={`${brand.founder}, founder of ${brand.name}`}
                   fill
                   sizes="(min-width: 1024px) 40vw, 100vw"
-                  wrapperClassName="absolute inset-0"
                 />
               </motion.div>
               {/* Floating red caption */}

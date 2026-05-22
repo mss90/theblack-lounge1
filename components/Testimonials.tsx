@@ -95,27 +95,33 @@ export function Testimonials() {
               {testimonials.map((_, i) => (
                 <button
                   key={i}
+                  type="button"
                   onClick={() => setIndex(i)}
                   aria-label={`Go to testimonial ${i + 1}`}
+                  suppressHydrationWarning
                   className="h-1.5 transition-all duration-500 ease-brand"
                   style={{
                     width: index === i ? "32px" : "12px",
-                    background: index === i ? "var(--brand-red)" : "rgba(245,241,234,0.18)",
+                    background: index === i ? "var(--brand-red)" : "rgba(244,239,230,0.18)",
                   }}
                 />
               ))}
             </div>
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={() => setIndex((i) => (i - 1 + testimonials.length) % testimonials.length)}
                 aria-label="Previous"
+                suppressHydrationWarning
                 className="rounded-full border border-white/10 p-2 text-brand-off/70 hover:border-brand-red hover:text-brand-red"
               >
                 <ChevronLeft size={16} strokeWidth={1.4} />
               </button>
               <button
+                type="button"
                 onClick={() => setIndex((i) => (i + 1) % testimonials.length)}
                 aria-label="Next"
+                suppressHydrationWarning
                 className="rounded-full border border-white/10 p-2 text-brand-off/70 hover:border-brand-red hover:text-brand-red"
               >
                 <ChevronRight size={16} strokeWidth={1.4} />

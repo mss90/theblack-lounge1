@@ -10,21 +10,21 @@
  */
 export const theme = {
   colors: {
-    /** Primary brand accent — used for CTAs, hairlines, numerals, active states.
-     *  Sampled from the "THE" red rectangle in the official logo. */
-    red: "#E5202A",
-    /** Slightly darker red for hover / pressed states & deep shadows. */
-    redDeep: "#B0181F",
-    /** Deep base black for backgrounds. */
+    /** Disciplined editorial red — used only for CTAs, chapter markers,
+     *  and a single micro-pulse per viewport. Per the 2026 brand direction. */
+    red: "#D7263D",
+    /** Slightly deeper red for hover / pressed states. */
+    redDeep: "#A91C30",
+    /** Near-black canvas. */
     black: "#0A0A0A",
     /** A softer black for cards / layered surfaces. */
     ink: "#111111",
-    /** Crisp off-white for body copy on dark. */
-    offWhite: "#F5F1EA",
+    /** Warm bone off-white for body copy on dark. */
+    offWhite: "#F4EFE6",
     /** Muted ash for secondary copy. */
     ash: "#8A8A8A",
     /** Hairline border color (very subtle). */
-    line: "rgba(245, 241, 234, 0.08)",
+    line: "rgba(244, 239, 230, 0.08)",
   },
   motion: {
     /** Signature ease — used everywhere for consistency. */

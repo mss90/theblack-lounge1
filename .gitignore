@@ -26,7 +26,13 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# local env files
+# env files — never commit any of these
+.env
+.env.local
+.env.development
+.env.development.local
+.env.production
+.env.production.local
 .env*.local
 
 # vercel
@@ -57,5 +63,5 @@ cookies.txt
 Thumbs.db
 desktop.ini
 
-# Claude Code per-machine settings
-.claude/settings.local.json
+# Claude Code per-machine settings + agent state — never commit
+.claude/

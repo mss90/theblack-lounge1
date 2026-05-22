@@ -2,16 +2,19 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { SafeImage } from "./SafeImage";
 import { experienceChapters } from "@/lib/content";
-import { EASE, viewportOnce } from "@/lib/motion";
+import { EASE } from "@/lib/motion";
 
 /**
- * Horizontally-pinned scroll section.
+ * Horizontally-pinned scroll section — typographic chapter plates.
  *
  * The outer section is N viewports tall. The inner `sticky` wrapper pins
- * to the top while the scroll progress is mapped to a horizontal translate
+ * to the top while scroll progress is mapped to a horizontal translate
  * of the chapters row. Behaves natively under Lenis smooth scroll.
+ *
+ * Each chapter's right column is a typographic plate (no photo): a
+ * sequence of editorial verbs, the last set in italic at larger scale,
+ * over a quiet amber radial wash with grain.
  */
 export function Experience() {
   const containerRef = useRef<HTMLElement | null>(null);
@@ -73,24 +76,9 @@ export function Experience() {
                   </div>
                 </div>
 
-                {/* Image */}
+                {/* Typographic plate — no photo */}
                 <div className="lg:col-span-7">
-                  <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={viewportOnce}
-                    transition={{ duration: 1.1, ease: EASE }}
-                    className="relative aspect-[5/4] w-full overflow-hidden md:aspect-[3/2]"
-                  >
-                    <SafeImage
-                      src={chap.image}
-                      alt={`${chap.title} — The Black Barber Lounge`}
-                      fill
-                      sizes="(min-width: 1024px) 60vw, 100vw"
-                      wrapperClassName="absolute inset-0"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-tr from-black/40 via-transparent to-transparent" />
-                  </motion.div>
+                  <ChapterPlate chap={chap} index={i} />
                 </div>
               </div>
             </article>
@@ -103,6 +91,85 @@ export function Experience() {
         </div>
       </div>
     </section>
+  );
+}
+
+// Per-chapter words: editorial verbs that visually stand in for the
+// photo. Sequence reads as the chapter unfolds.
+const CHAPTER_WORDS: Record<string, string[]> = {
+  "01": ["Pour", "Settle", "Low light", "Begin"],
+  "02": ["Listen", "Map", "Consult", "Decide"],
+  "03": ["Cut", "Blade", "Comb", "Shape"],
+  "04": ["Towel", "Talc", "Mirror", "Walk"],
+};
+
+function ChapterPlate({
+  chap,
+  index,
+}: {
+  chap: (typeof experienceChapters)[number];
+  index: number;
+}) {
+  const words = CHAPTER_WORDS[chap.numeral] ?? [];
+  return (
+    <div className="relative aspect-video w-full overflow-hidden border border-white/[0.06] bg-brand-ink">
+      {/* Ambient warmth */}
+      <span
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(120% 90% at 30% 20%, rgba(215,38,61,0.06) 0%, rgba(215,38,61,0) 55%)," +
+            "radial-gradient(80% 70% at 80% 90%, rgba(244,239,230,0.04) 0%, rgba(244,239,230,0) 60%)," +
+            "#101010",
+        }}
+      />
+      {/* Grain */}
+      <span
+        aria-hidden
+        className="absolute inset-0 opacity-[0.05] mix-blend-overlay"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")",
+        }}
+      />
+      {/* Top hairline */}
+      <span aria-hidden className="absolute inset-x-0 top-0 h-px bg-brand-red/50" />
+
+      {/* Editorial word column */}
+      <div className="relative flex h-full flex-col items-end justify-center px-8 text-right md:px-14">
+        <span className="text-[10px] uppercase tracking-[0.32em] text-brand-off/55">
+          Chapter · {chap.numeral}
+        </span>
+        <div className="mt-6 flex flex-col items-end gap-2">
+          {words.map((w, i) => (
+            <motion.span
+              key={w}
+              initial={{ opacity: 0, x: 24 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 + i * 0.08, duration: 0.7, ease: EASE }}
+              className={`display leading-none tracking-tightest text-brand-off ${
+                i === words.length - 1
+                  ? "text-[clamp(2.5rem,5vw,4rem)] italic text-brand-off/95"
+                  : "text-[clamp(1.5rem,3vw,2.25rem)] text-brand-off/70"
+              }`}
+            >
+              {w}.
+            </motion.span>
+          ))}
+        </div>
+        <span aria-hidden className="mt-8 inline-block h-px w-16 bg-brand-red" />
+      </div>
+
+      {/* Subtle index numeral, bottom-left */}
+      <span
+        aria-hidden
+        className="absolute bottom-6 left-8 text-[10px] uppercase tracking-[0.32em] text-brand-off/35"
+      >
+        {String(index + 1).padStart(2, "0")} / {String(experienceChapters.length).padStart(2, "0")}
+      </span>
+    </div>
   );
 }
 

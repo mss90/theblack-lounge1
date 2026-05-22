@@ -2,7 +2,6 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Services } from "@/components/Services";
-import { Gallery } from "@/components/Gallery";
 import { Experience } from "@/components/Experience";
 import { Team } from "@/components/Team";
 import { Testimonials } from "@/components/Testimonials";
@@ -12,12 +11,11 @@ import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <main className="bg-brand-black text-brand-off">
+    <main id="content" className="bg-brand-black text-brand-off">
       <Nav />
       <Hero />
       <About />
       <Services />
-      <Gallery />
       <Experience />
       <Team />
       <Testimonials />

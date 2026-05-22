@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
+import { StructuredData } from "@/components/StructuredData";
 import { meta, brand } from "@/lib/content";
 
 const display = Cormorant_Garamond({
@@ -65,10 +66,12 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr" className={`${display.variable} ${sans.variable}`}>
       <head>
-        {/* Preload the hero image so the first paint is the cinematic one. */}
-        <link rel="preload" as="image" href="/assets/images/hero.jpg" />
+        <StructuredData />
       </head>
       <body>
+        <a href="#content" className="skip-link">
+          Skip to content
+        </a>
         <Providers>{children}</Providers>
       </body>
     </html>
